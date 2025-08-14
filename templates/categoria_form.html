@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if categoria %}Editar{% else %}Criar{% endif %} Categoria</h2>
+<form method="POST">
+    Nome: <input type="text" name="nome" value="{{ categoria.nome if categoria else '' }}"><br>
+    Descrição: <input type="text" name="descricao" value="{{ categoria.descricao if categoria else '' }}"><br>
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}

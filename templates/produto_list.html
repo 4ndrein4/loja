@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Produtos</h2>
+<a href="{{ url_for('criar_produto') }}">Criar Produto</a>
+<ul>
+    {% for p in produtos %}
+    <li>{{ p.nome }} - {{ p.preco }} - {{ p.estoque }} - {{ p.categoria.nome }}
+        <a href="{{ url_for('editar_produto', id=p.id) }}">Editar</a>
+        <a href="{{ url_for('deletar_produto', id=p.id) }}">Deletar</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
